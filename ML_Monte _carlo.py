@@ -152,7 +152,11 @@ def update(frame):
 
     dx = mu * dt + sigma * np.sqrt(dt) * z
 
-    
+        
+
+
+
+
 
     #contains all the current postions of all 10,000 particles 
 
@@ -202,9 +206,20 @@ def update(frame):
         f"Theoretical Mean: {theoretical_mean:.4f} | "
         f"Theoretical Variance: {theoretical_variance:.4f} | "
 )
-         
+    cluster_temperature = centres[cluster, 2]
 
-    return lines + [stats_text, weather_text]
+    cluster_population = np.sum(clusters == cluster)
+
+    ml_text.set_text(
+        f"Cluster: {cluster} | "
+        f"Cluster Wind: {cluster_wind:.2f} m/s | "
+        f"Cluster Gust: {cluster_gust:.2f} m/s\n"
+        f"Cluster Temp: {cluster_temperature:.2f} °C | "
+        f"Population: {cluster_population} | "
+        f"Inertia: {model.inertia_:.2f}"
+)
+
+    return lines + [stats_text, weather_text,  ml_text]
 
 
 
@@ -218,19 +233,24 @@ ax.set_title("Machine-Learning-Driven-Atmospheric-Stochastic-System")
 ax.set_xlabel("Time")
 ax.set_ylabel("Particle Position")
 
-# my calculations for mean, var, std etc
+fig.subplots_adjust(bottom=0.35)
 
-fig.subplots_adjust(bottom=0.20)
-
+# Statistical analysis
 stats_text = fig.text(
-    0.5, 0.12, "",
+    0.5, 0.20, "",
     ha="center",
     fontsize=12
 )
 
-fig.subplots_adjust(bottom=0.25)
-
+# Weather API data
 weather_text = fig.text(
+    0.5, 0.12, "",
+    ha="center",
+    fontsize=10
+)
+
+# Machine learning data
+ml_text = fig.text(
     0.5, 0.04, "",
     ha="center",
     fontsize=10
@@ -254,5 +274,7 @@ ani = FuncAnimation(
     interval=50,
     cache_frame_data=False
 )
+
+
 
 plt.show()
